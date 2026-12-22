@@ -103,3 +103,9 @@ def app():
 def doc(tmp_path):
     return Model(tmp_path / "plate.sldprt")
 
+# Hypothesis' cache stores absolute paths; keep it out of the repository.
+import tempfile  # noqa: E402
+
+from hypothesis.configuration import set_hypothesis_home_dir  # noqa: E402
+
+set_hypothesis_home_dir(tempfile.gettempdir() + "/hypothesis-cache")
